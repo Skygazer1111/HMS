@@ -1,0 +1,153 @@
+Build a full-stack Hospital Management System using the MERN stack (MongoDB, Express.js, React, Node.js).
+
+The project should be structured professionally with separate frontend and backend folders.
+
+========================
+BACKEND REQUIREMENTS
+========================
+
+Use Node.js + Express + Mongoose.
+
+Connect to MongoDB using a database named "hospitalDB".
+
+Create the following collections with proper schemas and relationships:
+
+1. Patient
+- name (String)
+- age (Number)
+- gender (String)
+- disease (String)
+- contact (String)
+- admitted (Boolean)
+- doctor (ObjectId reference to Doctor)
+- department (ObjectId reference to Department)
+
+2. Doctor
+- name (String)
+- specialization (String)
+- experience (Number)
+- department (ObjectId reference to Department)
+- available (Boolean)
+
+3. Department
+- name (String)
+- floor (Number)
+- head (String)
+
+4. Appointment
+- patient (ObjectId ref Patient)
+- doctor (ObjectId ref Doctor)
+- date (Date)
+- time (String)
+- status (String)
+
+5. Bill
+- patient (ObjectId ref Patient)
+- amount (Number)
+- paymentStatus (String)
+- mode (String)
+
+========================
+API ROUTES
+========================
+
+Implement REST APIs:
+
+Patients:
+- GET /patients
+- POST /patients
+- DELETE /patients
+- GET /patients/:id
+
+Doctors:
+- GET /doctors
+- POST /doctors
+
+Departments:
+- GET /departments
+- POST /departments
+
+Appointments:
+- GET /appointments (use populate for patient and doctor)
+- POST /appointments
+
+Bills:
+- GET /bills
+- POST /bills
+
+========================
+DATABASE SEEDING
+========================
+
+Add a seed script that inserts:
+- 5 doctors
+- 3 departments
+- 20 patients
+- 10 appointments
+- 10 bills
+
+Use realistic data.
+
+========================
+FRONTEND REQUIREMENTS
+========================
+
+Use React.
+
+Create multiple pages with React Router:
+
+1. Patients Page
+- Add patient form
+- Dropdown to select doctor
+- Display patients in both:
+  a) Table format
+  b) Card UI
+- Click patient → open side panel with full details
+
+2. Doctors Page
+- Add doctor form
+- Display doctor list
+
+3. Appointments Page
+- Create appointment using dropdowns for patient + doctor
+- Display appointments list
+
+4. Dashboard Page
+- Show stats:
+  - Total patients
+  - Total doctors
+  - Total appointments
+
+========================
+UI REQUIREMENTS
+========================
+
+- Light blue background
+- Clean modern UI
+- Card components with shadows
+- Table with headers
+- Side drawer panel for details
+- Navigation bar for pages
+
+========================
+ADVANCED FEATURES
+========================
+
+- Use Mongoose populate for relationships
+- Add search functionality for patients
+- Add delete all patients button
+- Show doctor name instead of ID
+- Proper error handling
+
+========================
+FINAL GOAL
+========================
+
+The system should demonstrate:
+- Multiple MongoDB collections
+- Relationships using ObjectId
+- Scalable backend design
+- Functional frontend UI
+- Realistic hospital data
+
+The output should include full backend code, frontend code, and folder structure.

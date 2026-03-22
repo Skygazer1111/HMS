@@ -1,0 +1,85 @@
+:root {
+  --bg: #e6f2ff;
+  --card: #ffffff;
+  --accent: #1f6feb;
+  --text: #0f1a2a;
+  --muted: #6b7a90;
+  --shadow: 0 10px 30px rgba(31, 111, 235, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: linear-gradient(180deg, #d9e9ff 0%, #c7ddff 100%);
+  padding: 24px 18px;
+  box-shadow: var(--shadow);
+}
+
+.logo {
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 24px;
+  color: var(--accent);
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+nav a {
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--muted);
+  transition: all 0.15s ease;
+}
+
+nav a.active,
+nav a:hover {
+  background: var(--card);
+  color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.content {
+  padding: 28px;
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    overflow-x: auto;
+  }
+
+  nav {
+    flex-direction: row;
+  }
+}
