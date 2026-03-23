@@ -1,23 +1,16 @@
-import { useEffect, useState } from 'react';
-import { fetchJson } from '../api';
+import {
+  usePatientsQuery,
+  useDoctorsQuery,
+  useAppointmentsQuery,
+} from '../hooks/queries';
 
 export default function DashboardPage() {
-  const [stats, setStats] = useState({ patients: 0, doctors: 0, appointments: 0 });
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const patientsQuery = usePatientsQuery();
+  const doctorsQuery = useDoctorsQuery();
+  const appointmentsQuery = useAppointmentsQuery();
 
-  useEffect(() => {
-    Promise.all([fetchJson('/patients'), fetchJson('/doctors'), fetchJson('/appointments')])
-      .then(([patients, doctors, appointments]) => {
-        setStats({
-          patients: patients.length,
-          doctors: doctors.length,
-          appointments: appointments.length,
-        });
-      })
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, []);
+  const loading = patientsQuery.isLoading || doctorsQuery.isLoading || appointmentsQuery.isLoading;
+  const error = patientsQuery.error?.message || doctorsQuery.error?.message || appointmentsQuery.error?.message || '';
 
   return (
     <div className="card">
@@ -28,15 +21,15 @@ export default function DashboardPage() {
         <div className="stats-grid">
           <div className="stat">
             <p className="muted">Patients</p>
-            <strong>{stats.patients}</strong>
+            <strong>{patientsQuery.data?.length || 0}</strong>
           </div>
           <div className="stat">
             <p className="muted">Doctors</p>
-            <strong>{stats.doctors}</strong>
+            <strong>{doctorsQuery.data?.length || 0}</strong>
           </div>
           <div className="stat">
             <p className="muted">Appointments</p>
-            <strong>{stats.appointments}</strong>
+            <strong>{appointmentsQuery.data?.length || 0}</strong>
           </div>
         </div>
       )}

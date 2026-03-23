@@ -46,6 +46,38 @@ main {
   background: #f8fbff;
 }
 
+.skeleton span {
+  display: block;
+  height: 12px;
+  background: linear-gradient(90deg, #e4ecfb, #f4f7ff, #e4ecfb);
+  border-radius: 6px;
+  animation: shimmer 1.2s infinite;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.badge-green {
+  background: #e8f7ef;
+  color: #0f8c3a;
+}
+
+.badge-red {
+  background: #fdebec;
+  color: #c2272d;
+}
+
+.badge-blue {
+  background: #e7f1ff;
+  color: #1f6feb;
+}
+
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -58,6 +90,136 @@ main {
   padding: 12px;
   border-radius: 10px;
   box-shadow: var(--shadow);
+}
+
+.form-grid {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.form {
+  background: #f8fbff;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 10px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.form input,
+.form select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #d6e1f2;
+  background: #fff;
+  font-size: 14px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.08s ease, box-shadow 0.12s ease;
+  box-shadow: var(--shadow);
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+button.secondary {
+  background: #e3eaf8;
+  color: var(--text);
+  box-shadow: none;
+}
+
+.checkbox {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.drawer {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 20;
+}
+
+.drawer-card {
+  width: min(360px, 90vw);
+  background: #fff;
+  height: 100%;
+  padding: 20px;
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.12);
+  animation: slideIn 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drawer-body p {
+  margin: 6px 0;
+}
+
+.icon-button {
+  background: #edf1fb;
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: 200px 0;
+  }
+}
+
+.small {
+  font-size: 12px;
 }
 
 @media (max-width: 640px) {
